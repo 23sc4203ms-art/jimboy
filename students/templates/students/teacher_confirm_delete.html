@@ -1,0 +1,40 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Delete Teacher | Student Management System{% endblock %}
+{% block brand_title %}Teacher Management System{% endblock %}
+{% block brand_url %}{% url 'teacher_list' %}{% endblock %}
+{% block teachers_nav_class %}active{% endblock %}
+
+{% block content %}
+    <div class="container records-page delete-page">
+        <div class="system-card">
+            <div class="system-card-header">
+                <span class="system-card-icon danger"><i class="bi bi-person-x-fill" aria-hidden="true"></i></span>
+                <div>
+                    <h1 class="page-heading">Delete Teacher</h1>
+                    <p class="text-secondary small mb-0">Confirm permanent record removal</p>
+                </div>
+            </div>
+            <div class="system-card-body">
+                <div class="delete-warning">
+                    <i class="bi bi-exclamation-triangle-fill mt-1" aria-hidden="true"></i>
+                    <div>
+                        <strong>This action cannot be undone.</strong>
+                        <div class="small mt-1">Teacher: <strong>{{ teacher.name }}</strong> ({{ teacher.teacher_id }})</div>
+                    </div>
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="system-actions">
+                        <button type="submit" class="btn btn-delete-action">
+                            <i class="bi bi-trash3 me-2" aria-hidden="true"></i>Delete Teacher
+                        </button>
+                        <a href="{% url 'teacher_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

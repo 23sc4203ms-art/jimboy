@@ -1,0 +1,35 @@
+{% extends 'students/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if student %}Edit{% else %}Add{% endif %} Student | Student Management System{% endblock %}
+{% block students_nav_class %}active{% endblock %}
+
+{% block content %}
+    <div class="container records-page form-page">
+        <div class="system-card">
+            <div class="system-card-header">
+                <span class="system-card-icon"><i class="bi {% if student %}bi-pencil-square{% else %}bi-person-plus-fill{% endif %}" aria-hidden="true"></i></span>
+                <div>
+                    <h1 class="page-heading">{% if student %}Edit Student{% else %}Add Student{% endif %}</h1>
+                    <p class="text-secondary small mb-0">{% if student %}Update the details saved in this student record{% else %}Enter the details below to add a student record{% endif %}</p>
+                </div>
+            </div>
+            <div class="system-card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <p class="form-intro">Keep student details accurate so records are easy to find and manage.</p>
+                    {{ form|crispy }}
+                    <div class="system-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi {% if student %}bi-check2-circle{% else %}bi-plus-circle{% endif %} me-2" aria-hidden="true"></i>
+                            {% if student %}Update Student{% else %}Save Student{% endif %}
+                        </button>
+                        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
