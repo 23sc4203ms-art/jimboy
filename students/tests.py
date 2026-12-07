@@ -10,6 +10,10 @@ class StudentListUrlTests(SimpleTestCase):
         self.assertEqual(url, "/students/list/")
         self.assertEqual(resolve(url).url_name, "student_list")
 
+    def test_homepage_redirects_to_student_list(self):
+        response = self.client.get("/")
+        self.assertRedirects(response, reverse("student_list"), fetch_redirect_response=False)
+
 
 class StudentCourseFilterTests(TestCase):
     def create_student(self, student_id, name, course):
